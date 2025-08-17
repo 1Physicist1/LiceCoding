@@ -1,0 +1,15 @@
+version: '3.7'
+
+services:       #Обьявляем какие сервисы будут запускаться в этом файлк
+  regression:
+    image: python:3.12.0a4-alpine3.17       # То, с чего будет собираться наш образ
+    build:                                  # В случае если image не найден, то из текущего контекста из докерфайла собирай образ
+      context: .
+      dockerfile: Dockerfile
+    volumes:         # связь контейнера с нашим репозиторием
+      - ./:/usr/workspace
+    command: /bin/sh -c "ls -la && pytest -sv --alluredir=allure-results"      #команда, которая запусскает контейнер
+    working_dir: /usr/workspace
+    environment:
+      - LOGIN=${LOGIN}
+      - PASSWORD=${PASSWORD}
